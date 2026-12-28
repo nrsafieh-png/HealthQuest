@@ -2,24 +2,928 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="HealthQuest: لعبة تعليمية توعوية حول الصحة العامة من سبع مراحل.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="HealthQuest — لعبة تفاعلية للتوعية الصحية في سبع مراحل.">
 <title>HealthQuest | رحلة الصحة</title>
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--paper:#f2f8f3;--ink:#16382e;--muted:#526c61;--green:#17694f;--line:#d7e6db;--accent:#17694f;--card:#fff;--soft:#e8f4eb;color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);line-height:1.65}button,a{font:inherit}button{cursor:pointer;border:0;color:inherit;min-height:44px;border-radius:12px}button:focus-visible,a:focus-visible{outline:3px solid #e8922e;outline-offset:3px}button:disabled{cursor:default;opacity:.78}a{color:#08664d;text-underline-offset:3px;overflow-wrap:anywhere}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35}h1{font-size:clamp(1.7rem,4.1vw,2.8rem);letter-spacing:-.035em}h2{font-size:1.4rem}small{font-size:.82rem}button{font-weight:700;touch-action:manipulation}.header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px}.brand{display:flex;align-items:center;gap:10px;text-align:right;background:none;padding:0}.brand strong{display:block;font-size:1.24rem;line-height:1.2;letter-spacing:-.035em}.brand small{display:block;color:var(--muted);font-weight:600}.logo{position:relative;width:46px;height:46px;border-radius:14px;background:var(--green);display:grid;place-items:center;flex:none;overflow:hidden}.logo i{width:26px;height:15px;background:#c9f29c;border-radius:100% 0 100% 0;transform:rotate(-21deg) translate(3px,1px);position:absolute}.logo b{color:white;position:absolute;bottom:1px;left:5px;font-size:23px;line-height:1}.header nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.plain{background:#edf5ee;padding:8px 13px;color:#245a48}.plain:hover{background:#dceee1}main{max-width:1120px;margin:auto;padding:24px 22px 30px;min-height:68vh}footer{text-align:center;color:var(--muted);padding:22px 16px 32px;border-top:1px solid var(--line);font-size:.87rem}footer strong{color:var(--green)}.hero{display:grid;grid-template-columns:1fr 290px;gap:26px;align-items:center;background:#153e31;color:white;border-radius:25px;padding:30px 34px;overflow:hidden;position:relative}.hero p{max-width:590px;color:#d4e8dc;margin-top:10px}.hero .eyebrow{color:#c4ee9b;font-size:.82rem;font-weight:800;margin-bottom:9px}.hero-art{min-height:150px;background:linear-gradient(#75b5d1,#e0f2c7);border-radius:17px;position:relative;overflow:hidden;isolation:isolate}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:55%;width:125%;height:65%;background:#80bf89;bottom:-25%;right:-20%;z-index:-1;transform:rotate(-7deg)}.hero-art:after{background:#30986d;bottom:-43%;right:18%}.hero-art .sun{width:32px;height:32px;border-radius:50%;background:#ffe39b;position:absolute;top:24px;left:35px}.hero-art .adventure{position:absolute;bottom:21px;right:0;left:0;text-align:center;font-size:2.65rem;letter-spacing:9px}.stats{margin:18px 0 27px;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:12px}.metric,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px 19px}.metric span{display:block;color:var(--muted);font-size:.85rem;font-weight:650}.metric strong{display:block;font-size:1.6rem;line-height:1.45;font-variant-numeric:tabular-nums}.bar{height:9px;border-radius:100px;background:#e0ebe1;overflow:hidden}.bar span{height:100%;display:block;border-radius:100px;background:var(--accent);transition:width .22s ease}.label-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.87rem;color:var(--muted);margin-bottom:7px}.label-row strong{color:var(--ink)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stage{display:flex;flex-direction:column;align-items:stretch;text-align:right;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;gap:9px;transition:transform .15s,border-color .15s}.stage:hover{border-color:var(--stage);transform:translateY(-2px)}.stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.emoji{width:48px;height:48px;border-radius:15px;background:var(--tile);font-size:1.6rem;display:grid;place-items:center}.tag{font-size:.77rem;color:var(--muted);font-weight:650}.stage h3{font-size:1.05rem}.stage-bottom{display:flex;justify-content:space-between;gap:8px;color:var(--stage);font-size:.84rem}.primary{background:var(--accent);color:#fff;padding:11px 20px}.primary:hover{filter:brightness(.92)}.secondary{background:#edf5ee;color:#245a48;padding:10px 17px}.danger{background:#fff0ed;color:#a13023;padding:9px 14px}.muted{color:var(--muted)}.notice{margin:12px 0;color:var(--muted);font-size:.9rem}.game-shell{max-width:810px;margin:auto}.game-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}.game-head h1{font-size:clamp(1.2rem,3.4vw,1.85rem)}.game-head .emoji{width:42px;height:42px;flex:none}.game-head .row-start{display:flex;align-items:center;gap:10px}.game-head small{color:var(--muted);display:block}.game-area{background:white;border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 5px 20px #1c48300c}.game-meter{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:750;font-size:.9rem;margin:0 3px 7px}.game-meter span:first-child{color:var(--accent)}.canvas-wrap{border-radius:13px;overflow:hidden;background:#d9efe2}.canvas-wrap canvas{width:100%;display:block;direction:ltr;aspect-ratio:720/300}.control-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.control-row button{flex:1;min-width:95px}.control-row .step{flex:1.15;white-space:normal}.stars{display:flex;gap:5px;justify-content:center;padding:6px 0 2px;font-size:1.32rem;direction:ltr}.stars span{color:#c5d1cc}.stars .yes{color:#d38516}.stars .no{color:#9baea5}.quiz{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;min-height:132px}.quiz h2{font-size:1.16rem;margin-bottom:10px}.quiz .question{font-size:1.12rem;font-weight:750;margin-bottom:12px}.answers{display:grid;gap:8px}.answer{border:1.5px solid #cfdfd5;background:#f7fbf7;text-align:right;padding:12px 15px;font-weight:650;display:flex;gap:10px;align-items:center}.answer:hover{border-color:var(--accent);background:#e9f4ec}.answer .letter{border-radius:8px;background:#e0eee4;min-width:28px;height:28px;display:grid;place-items:center;color:var(--green);flex:none}.feedback{padding:13px 15px;border-radius:13px;border-right:4px solid #1e8b56;background:#edf8f0;margin-top:8px}.feedback.bad{border-color:#c6583c;background:#fff3ed}.feedback h3{font-size:1rem;margin-bottom:4px}.feedback p{margin-top:6px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}.result{max-width:680px;margin:20px auto;text-align:center;padding:28px}.result .big{font-size:3rem;line-height:1.1}.result .score{font-size:3rem;color:var(--accent);font-weight:850;line-height:1.5}.result .stats{grid-template-columns:1fr;margin:20px 0}.result .metric{background:#f7fbf7}.sources{display:grid;gap:8px;margin-top:15px}.source-row{background:white;border:1px solid var(--line);border-radius:13px;padding:12px 15px;display:block;text-decoration:none;direction:ltr;text-align:left;font-weight:650}.source-row:hover{text-decoration:underline}.sources-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){main{padding:17px 14px 23px}.header-inner{padding:10px 14px}.hero{grid-template-columns:1fr 160px;padding:22px;gap:15px}.hero-art{min-height:123px}.hero-art .adventure{font-size:1.9rem;letter-spacing:1px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{gap:8px}.metric{padding:12px}.metric strong{font-size:1.35rem}.metric span{font-size:.78rem}}@media(max-width:485px){.header-inner{gap:5px}.brand{gap:6px}.brand strong{font-size:1.05rem}.logo{width:37px;height:37px;border-radius:11px}.brand small{font-size:.72rem}.header nav{gap:4px}.plain{font-size:.76rem;padding:6px 8px}.hero{display:block;padding:21px}.hero-art{margin-top:15px;min-height:97px}.hero p{font-size:.9rem}.stats{grid-template-columns:1fr 1fr;margin-bottom:20px}.stats .metric:last-child{grid-column:1/-1}.stage{padding:12px;gap:7px}.stage h3{font-size:.94rem}.stage-bottom,.tag{font-size:.72rem}.emoji{width:40px;height:40px;font-size:1.4rem}.section-head h2{font-size:1.18rem}.danger{font-size:.8rem;padding:8px 10px}.game-head .secondary{font-size:.78rem;padding:8px 9px}.game-area{padding:8px}.quiz{padding:14px}.control-row button{font-size:.84rem;padding:8px;min-width:78px}.game-meter{font-size:.8rem}.result{padding:20px}.result .metric:last-child{grid-column:auto}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><button id="brand" class="brand" type="button"><span aria-hidden="true">✿</span> HealthQuest</button><button id="resources" class="nav-link" type="button">المراجع العلمية</button></div></header>
-<main id="app"></main>
-<footer>مشروع التعلم القائم على المشاريع (PBL) · الصحة العامة والتغذية<br><small>محتوى للتوعية العامة وليس للتشخيص الطبي أو تقديم علاج شخصي.</small></footer>
+<header class="header"><div class="header-inner">
+<button type="button" id="brand" class="brand" aria-label="HealthQuest — الصفحة الرئيسية"><span class="logo" aria-hidden="true"><i></i><b>+</b></span><span><strong dir="ltr">HealthQuest</strong><small>رحلة الصحة</small></span></button>
+<nav aria-label="التنقل"><button type="button" id="resources" class="plain">المراجع العلمية</button><button type="button" id="sound" class="plain" aria-pressed="false">🔇 الصوت</button></nav>
+</div></header>
+<main id="app"><section class="card"><h1>HealthQuest | رحلة الصحة</h1><p>إذا لم تظهر اللعبة، افتح الصفحة في متصفح يدعم JavaScript. معاينة الملف داخل بعض التطبيقات لا تشغّل اللعبة.</p><p><a href="https://nrsafieh-png.github.io/HealthQuest/">افتح رابط اللعبة المنشور</a></p></section></main>
+<footer><strong>HealthQuest Team</strong> · مشروع التعلم القائم على المشاريع (PBL)<br>مساق الصحة العامة والتغذية · الشعبة 2 · بإشراف الدكتورة سميحة الذنيبات<br><small>للتوعية العامة فقط، وليس للتشخيص الطبي أو تقديم علاج شخصي.</small></footer>
 <script>window.HQ=[];</script>
-<script src="sources.js"></script>
-<script src="stages/nutrition.js"></script>
-<script src="stages/hydration.js"></script>
-<script src="stages/activity.js"></script>
-<script src="stages/sleep.js"></script>
-<script src="stages/screen.js"></script>
-<script src="stages/posture.js"></script>
-<script src="stages/facts.js"></script>
-<script src="game.js"></script>
-</body>
-</html>
+<script>
+window.HQ_SOURCES = {
+  "diet": [
+    "WHO – Healthy diet",
+    "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+  ],
+  "iron": [
+    "NIH ODS – Iron",
+    "https://ods.od.nih.gov/factsheets/iron-consumer/"
+  ],
+  "water": [
+    "NHS – Water, drinks and hydration",
+    "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+  ],
+  "dehydration": [
+    "NHS – Dehydration",
+    "https://www.nhs.uk/Conditions/Dehydration/"
+  ],
+  "heat": [
+    "CDC – Heat-related illnesses",
+    "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+  ],
+  "activity": [
+    "WHO – Physical activity",
+    "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity/"
+  ],
+  "intensity": [
+    "CDC – Measuring physical activity intensity",
+    "https://www.cdc.gov/physical-activity-basics/measuring/index.html"
+  ],
+  "sleep": [
+    "CDC – About sleep",
+    "https://www.cdc.gov/sleep/about/"
+  ],
+  "stages": [
+    "NIH NHLBI – Sleep phases and stages",
+    "https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep"
+  ],
+  "apnea": [
+    "NIH NHLBI – Sleep apnea symptoms",
+    "https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms"
+  ],
+  "eyes": [
+    "AAO – Digital devices and your eyes",
+    "https://aao.org/eye-health/tips-prevention/digital-devices-your-eyes"
+  ],
+  "contacts": [
+    "CDC – Preventing eye infections",
+    "https://www.cdc.gov/contact-lenses/prevention/index.html"
+  ],
+  "monitors": [
+    "OSHA – Monitors",
+    "https://www.osha.gov/etools/computer-workstations/components/monitors"
+  ],
+  "positions": [
+    "OSHA – Good working positions",
+    "https://www.osha.gov/etools/computer-workstations/positions"
+  ],
+  "back": [
+    "NHS – Back pain",
+    "https://www.nhs.uk/conditions/back-pain/"
+  ],
+  "flu": [
+    "CDC – Flu vaccine safety",
+    "https://www.cdc.gov/flu/vaccine-safety/"
+  ],
+  "resistance": [
+    "CDC – Antimicrobial resistance",
+    "https://www.cdc.gov/antimicrobial-resistance/about/index.html"
+  ],
+  "hands": [
+    "CDC – Hand hygiene FAQ",
+    "https://www.cdc.gov/clean-hands/faq/"
+  ],
+  "diabetes": [
+    "CDC – Type 1 diabetes",
+    "https://www.cdc.gov/diabetes/about/about-type-1-diabetes.html"
+  ],
+  "hepatitis": [
+    "CDC – Hepatitis C symptoms",
+    "https://www.cdc.gov/hepatitis-c/signs-symptoms/"
+  ]
+};
+
+</script>
+<script>
+// [السؤال، الخيارات (الصحيحة أولاً)، التفسير، معرّف المرجع]
+HQ.push({
+  "id": "nutrition",
+  "title": "التغذية المتوازنة",
+  "icon": "🍎",
+  "color": "#3f7d20",
+  "tip": "تنوع الأغذية وتوازنها أساس التغذية الصحية.",
+  "q": [
+    [
+      "الحد الأدنى الموصى به من الألياف يومياً للبالغين:",
+      [
+        "25 غراماً",
+        "10 غرامات",
+        "60 غراماً"
+      ],
+      "توصي منظمة الصحة العالمية بـ25 غراماً على الأقل.",
+      "diet"
+    ],
+    [
+      "أي إضافة تحسن امتصاص حديد العدس؟",
+      [
+        "عصير الليمون",
+        "الشاي",
+        "الحليب"
+      ],
+      "فيتامين C يعزز امتصاص الحديد النباتي.",
+      "iron"
+    ],
+    [
+      "الحد اليومي الموصى به من الصوديوم للبالغين أقل من:",
+      [
+        "2 غرام",
+        "5 غرامات",
+        "7 غرامات"
+      ],
+      "2 غرام صوديوم تعادل تقريباً 5 غرامات ملح.",
+      "diet"
+    ],
+    [
+      "أي مبدأ من مبادئ التغذية الصحية؟",
+      [
+        "التنوع والتوازن",
+        "الاعتماد على نوع طعام واحد",
+        "تجاهل احتياجات الجسم"
+      ],
+      "التنوع والتوازن يساعدان على تلبية احتياجات الجسم الغذائية.",
+      "diet"
+    ],
+    [
+      "أي مجموعة من الأغذية تعد مصدراً للألياف؟",
+      [
+        "الحبوب الكاملة والبقول",
+        "الماء فقط",
+        "الملح فقط"
+      ],
+      "توفر الحبوب الكاملة والبقول أليافاً غذائية.",
+      "diet"
+    ],
+    [
+      "ما الذي يميز الوجبة المتوازنة؟",
+      [
+        "تضم مجموعة متنوعة من الأغذية",
+        "تحتوي على عنصر واحد فقط",
+        "تستبعد كل الدهون"
+      ],
+      "الجسم يحتاج إلى عناصر غذائية متنوعة، ومنها الدهون.",
+      "diet"
+    ],
+    [
+      "أي معدن يساعد على تخفيف أثر الصوديوم على ضغط الدم؟",
+      [
+        "البوتاسيوم",
+        "الحديد",
+        "اليود"
+      ],
+      "يوجد في الخضار والفواكه والبقوليات.",
+      "diet"
+    ]
+  ]
+});
+
+</script>
+<script>
+// [السؤال، الخيارات (الصحيحة أولاً)، التفسير، معرّف المرجع]
+HQ.push({
+  "id": "hydration",
+  "title": "الترطيب وشرب الماء",
+  "icon": "💧",
+  "color": "#0369a1",
+  "tip": "تذكّر أهمية تعويض السوائل خلال اليوم.",
+  "q": [
+    [
+      "ما المقصود بالجفاف؟",
+      [
+        "فقد الجسم سوائل أكثر مما يتناول",
+        "زيادة كمية الأكسجين",
+        "زيادة ساعات النوم"
+      ],
+      "يحدث الجفاف عندما يفقد الجسم سوائل دون تعويض كافٍ.",
+      "dehydration"
+    ],
+    [
+      "أي علامة قد تشير إلى الجفاف؟",
+      [
+        "بول داكن أو أقل من المعتاد",
+        "زيادة الرمش",
+        "تحسن السمع"
+      ],
+      "تغير لون البول وكميته قد يكون مؤشراً على نقص السوائل.",
+      "dehydration"
+    ],
+    [
+      "أي فئة تكون أكثر عرضة للجفاف؟",
+      [
+        "كبار السن",
+        "كل الأشخاص بنفس الدرجة",
+        "لا توجد فئات أكثر عرضة"
+      ],
+      "قد تزداد قابلية الجفاف عند كبار السن.",
+      "dehydration"
+    ],
+    [
+      "ما الأنسب لتعويض سوائل الإسهال؟",
+      [
+        "محلول الإماهة الفموي",
+        "مشروب غازي",
+        "عصير محلى مركز"
+      ],
+      "يحتوي توازناً مناسباً من الأملاح والسكر.",
+      "dehydration"
+    ],
+    [
+      "ما الذي يفقده الجسم مع التعرق الشديد؟",
+      [
+        "الماء والأملاح",
+        "الأكسجين فقط",
+        "الحديد فقط"
+      ],
+      "التعرق المفرط قد يؤدي إلى فقدان السوائل والأملاح.",
+      "heat"
+    ],
+    [
+      "هل يحصل الجسم على جزء من السوائل من الطعام؟",
+      [
+        "نعم",
+        "لا أبداً",
+        "فقط عند تناول الملح"
+      ],
+      "تحتوي بعض الأغذية على الماء وتساهم في تناول السوائل.",
+      "water"
+    ],
+    [
+      "شخص في الحر أصيب بتشوش وحرارة عالية، ما التصرف؟",
+      [
+        "طلب الإسعاف وتبريده فوراً",
+        "إعطاؤه قهوة وانتظاره",
+        "تركه ينام"
+      ],
+      "هذه علامات ضربة شمس وهي حالة طارئة.",
+      "heat"
+    ]
+  ]
+});
+
+</script>
+<script>
+// [السؤال، الخيارات (الصحيحة أولاً)، التفسير، معرّف المرجع]
+HQ.push({
+  "id": "activity",
+  "title": "النشاط البدني",
+  "icon": "🏃",
+  "color": "#c2410c",
+  "tip": "الحركة اليومية جزء من الصحة العامة.",
+  "q": [
+    [
+      "وفق منظمة الصحة العالمية، ما الحد الأدنى الأسبوعي للنشاط الهوائي الشديد للبالغين (18–64 سنة) كبديل للنشاط المعتدل؟",
+      [
+        "75 دقيقة",
+        "30 دقيقة",
+        "200 دقيقة"
+      ],
+      "دقيقة الشديد تعادل تقريباً دقيقتين من المعتدل.",
+      "activity"
+    ],
+    [
+      "كيف تعرف بالكلام أن النشاط معتدل؟",
+      [
+        "تتكلم لكن لا تستطيع الغناء",
+        "تغني بسهولة",
+        "لا تستطيع قول كلمة"
+      ],
+      "هذا ما يسمى اختبار الكلام.",
+      "intensity"
+    ],
+    [
+      "ما متوسط النشاط اليومي الموصى به للأطفال والمراهقين بعمر 5–17 سنة عبر الأسبوع؟",
+      [
+        "60 دقيقة",
+        "15 دقيقة",
+        "30 دقيقة"
+      ],
+      "بشدة معتدلة إلى شديدة.",
+      "activity"
+    ],
+    [
+      "ما الذي يحتاجه كبار السن إضافة للنشاط الهوائي والتقوية؟",
+      [
+        "تمارين التوازن",
+        "الامتناع عن المشي",
+        "رفع أقصى الأوزان"
+      ],
+      "تساعد على منع السقوط.",
+      "activity"
+    ],
+    [
+      "أي مما يأتي من فوائد النشاط البدني المنتظم؟",
+      [
+        "دعم صحة القلب والعضلات",
+        "إلغاء الحاجة إلى النوم",
+        "منع جميع الأمراض"
+      ],
+      "النشاط البدني يدعم الصحة العامة ولا يضمن منع جميع الأمراض.",
+      "activity"
+    ],
+    [
+      "أي تمرين يعد تقوية للعضلات؟",
+      [
+        "تمرين الضغط",
+        "المشي البطيء",
+        "تمارين التنفس"
+      ],
+      "يعمل ضد مقاومة وزن الجسم.",
+      "activity"
+    ],
+    [
+      "أي عبارة عن النشاط البدني صحيحة؟",
+      [
+        "أي حركة أفضل من عدم الحركة",
+        "النشاط يقتصر على النادي الرياضي",
+        "المشي ليس نشاطاً بدنياً"
+      ],
+      "تتضمن الحركة اليومية المشي والتنقل والأعمال المنزلية.",
+      "activity"
+    ]
+  ]
+});
+
+</script>
+<script>
+// [السؤال، الخيارات (الصحيحة أولاً)، التفسير، معرّف المرجع]
+HQ.push({
+  "id": "sleep",
+  "title": "النوم الصحي",
+  "icon": "🌙",
+  "color": "#6d28d9",
+  "tip": "روتين النوم المنتظم يدعم الراحة والتركيز.",
+  "q": [
+    [
+      "كم تستغرق دورة النوم الواحدة عادةً؟",
+      [
+        "80 إلى 100 دقيقة",
+        "20 دقيقة",
+        "4 ساعات"
+      ],
+      "تتكرر دورات النوم عدة مرات خلال الليل.",
+      "stages"
+    ],
+    [
+      "متى يكثر نوم حركة العين السريعة (REM)؟",
+      [
+        "في النصف الثاني من الليل",
+        "في أول ساعة فقط",
+        "عند الاستيقاظ التام"
+      ],
+      "لذلك يقلل تقصير النوم منه.",
+      "stages"
+    ],
+    [
+      "أي عادة تساعد على تنظيم النوم؟",
+      [
+        "الالتزام بموعد نوم واستيقاظ منتظم",
+        "تغيير الموعد عشوائياً يومياً",
+        "السهر كل ليلة"
+      ],
+      "انتظام المواعيد يساعد على تثبيت روتين النوم.",
+      "sleep"
+    ],
+    [
+      "أي عادة تهيئ لنوم أفضل؟",
+      [
+        "إطفاء الأجهزة الإلكترونية قبل النوم",
+        "الاستمرار في تصفح الهاتف في السرير",
+        "تناول مشروبات الطاقة قبل النوم"
+      ],
+      "تقليل استخدام الأجهزة الإلكترونية قبل النوم من عادات النوم الصحي.",
+      "sleep"
+    ],
+    [
+      "ما الخطوة المناسبة عند استمرار مشاكل النوم؟",
+      [
+        "استشارة مقدم الرعاية الصحية",
+        "تجاهلها دائماً",
+        "استخدام المنومات دون استشارة"
+      ],
+      "قد تحتاج المشاكل المستمرة إلى تقييم مهني.",
+      "sleep"
+    ],
+    [
+      "شخير عالٍ مع توقف التنفس ونعاس نهاري قد يدل على:",
+      [
+        "انقطاع النفس أثناء النوم",
+        "نوم عميق صحي",
+        "نقص الماء"
+      ],
+      "يحتاج تقييماً طبياً.",
+      "apnea"
+    ],
+    [
+      "كم ساعة نوم يومياً يحتاج المراهق بعمر 13–17 سنة وفق CDC؟",
+      [
+        "8 إلى 10 ساعات",
+        "5 إلى 6 ساعات",
+        "12 إلى 14 ساعة"
+      ],
+      "تختلف احتياجات النوم باختلاف العمر.",
+      "sleep"
+    ]
+  ]
+});
+
+</script>
+<script>
+// [السؤال، الخيارات (الصحيحة أولاً)، التفسير، معرّف المرجع]
+HQ.push({
+  "id": "screen",
+  "title": "صحة العين والشاشات",
+  "icon": "👁️",
+  "color": "#1d4ed8",
+  "tip": "خذ استراحات دورية من الشاشة.",
+  "q": [
+    [
+      "ما أثر التحديق في الشاشة لفترة طويلة؟",
+      [
+        "قد يسبب إجهاداً مؤقتاً للعين",
+        "يمنع التعب تماماً",
+        "يغير لون العين"
+      ],
+      "الاستخدام المطول للشاشات قد يؤدي إلى انزعاج وإجهاد مؤقتين.",
+      "eyes"
+    ],
+    [
+      "ما الهدف من أخذ فترات راحة عند استخدام الشاشة؟",
+      [
+        "تخفيف إجهاد العين",
+        "زيادة الوهج",
+        "تقليل الرمش عمداً"
+      ],
+      "النظر بعيداً خلال الاستراحات يساعد على راحة العين.",
+      "eyes"
+    ],
+    [
+      "20 قدماً في قاعدة 20-20-20 تعادل تقريباً:",
+      [
+        "6 أمتار",
+        "متراً واحداً",
+        "20 متراً"
+      ],
+      "القدم نحو 30 سنتيمتراً.",
+      "eyes"
+    ],
+    [
+      "كيف تقلل الوهج من النافذة؟",
+      [
+        "أجعل الشاشة متعامدة مع النافذة",
+        "أضع النافذة خلف الشاشة",
+        "أضع النافذة خلفي مباشرة"
+      ],
+      "يقلل ذلك الانعكاس والتباين المزعج.",
+      "monitors"
+    ],
+    [
+      "عند حدوث مشكلة مستمرة في الرؤية، ما التصرف المناسب؟",
+      [
+        "مراجعة اختصاصي العيون",
+        "رفع سطوع الشاشة فقط",
+        "تجاهل المشكلة دائماً"
+      ],
+      "يمكن لاختصاصي العيون تحديد سبب الأعراض وتقييمها.",
+      "eyes"
+    ],
+    [
+      "ما الخطر الأبرز للنوم بالعدسات اللاصقة؟",
+      [
+        "التهاب القرنية",
+        "طول النظر",
+        "تغير لون القزحية"
+      ],
+      "يزيد خطر العدوى بشكل واضح.",
+      "contacts"
+    ],
+    [
+      "لماذا تجف العين أمام الشاشة؟",
+      [
+        "يقل الرمش فيتبخر الدمع",
+        "تسخن الشاشة العين دائماً",
+        "يتوقف الدمع نهائياً"
+      ],
+      "تذكر أن ترمش بشكل كامل.",
+      "eyes"
+    ]
+  ]
+});
+
+</script>
+<script>
+// [السؤال، الخيارات (الصحيحة أولاً)، التفسير، معرّف المرجع]
+HQ.push({
+  "id": "posture",
+  "title": "صحة الظهر والجلوس",
+  "icon": "🪑",
+  "color": "#15803d",
+  "tip": "غيّر وضعية جلوسك بانتظام واختر مكان عمل مريحاً.",
+  "q": [
+    [
+      "أين تكون الحافة العلوية للشاشة؟",
+      [
+        "بمستوى العين أو أخفض قليلاً",
+        "أعلى من الرأس بكثير",
+        "بمستوى الصدر"
+      ],
+      "يبقي الرقبة بوضع محايد.",
+      "monitors"
+    ],
+    [
+      "الزاوية المناسبة للمرفقين أثناء الكتابة:",
+      [
+        "90 إلى 120 درجة",
+        "30 درجة",
+        "180 درجة"
+      ],
+      "مع إبقائهما قريبين من الجسم.",
+      "positions"
+    ],
+    [
+      "النصيحة الأنسب لمعظم آلام أسفل الظهر البسيطة:",
+      [
+        "البقاء نشيطاً قدر الإمكان",
+        "الراحة بالسرير أسبوعين",
+        "تجنب كل حركة"
+      ],
+      "الحركة تساعد على التعافي.",
+      "back"
+    ],
+    [
+      "أي وضع مناسب للقدمين أثناء الجلوس؟",
+      [
+        "مستويتان على الأرض أو مسند",
+        "معلقتان بلا دعم",
+        "إحداهما تحت الكرسي دائماً"
+      ],
+      "الدعم المناسب للقدمين يساعد على وضعية مريحة.",
+      "positions"
+    ],
+    [
+      "هل يجب البقاء في وضعية الجلوس نفسها طوال اليوم؟",
+      [
+        "لا، يفضل تغيير الوضعية دورياً",
+        "نعم دون أي حركة",
+        "نعم حتى عند الشعور بالتعب"
+      ],
+      "تغيير الوضعية والاستراحة يخففان إجهاد الجلوس الطويل.",
+      "positions"
+    ],
+    [
+      "عند استخدام الحاسوب المحمول طويلاً، الأفضل:",
+      [
+        "رفعه مع لوحة مفاتيح وفأرة منفصلة",
+        "وضعه في الحضن",
+        "الانحناء نحوه"
+      ],
+      "يسمح بضبط الشاشة واليدين معاً.",
+      "monitors"
+    ],
+    [
+      "أي عرض مع ألم الظهر يستدعي مساعدة طبية عاجلة؟",
+      [
+        "ضعف أو خدر في الساقين معاً",
+        "تعب عابر بعد الجلوس",
+        "رغبة في تغيير وضعية الجلوس"
+      ],
+      "قد تشير الأعراض العصبية في الساقين إلى حالة تحتاج تقييماً طارئاً.",
+      "back"
+    ]
+  ]
+});
+
+</script>
+<script>
+// [السؤال، الخيارات (الصحيحة أولاً)، التفسير، معرّف المرجع]
+HQ.push({
+  "id": "facts",
+  "title": "حقيقة أم خرافة",
+  "icon": "🧠",
+  "color": "#be185d",
+  "tip": "تحقق من المصدر قبل مشاركة معلومة صحية.",
+  "q": [
+    [
+      "لقاح الإنفلونزا المعطل يسبب الإنفلونزا.",
+      [
+        "خرافة",
+        "حقيقة"
+      ],
+      "لا يحتوي فيروساً قادراً على إحداث المرض.",
+      "flu"
+    ],
+    [
+      "مقاومة المضادات تعني أن جسم الإنسان اعتاد على الدواء.",
+      [
+        "خرافة",
+        "حقيقة"
+      ],
+      "البكتيريا هي التي تصبح مقاومة.",
+      "resistance"
+    ],
+    [
+      "المضادات الحيوية تعالج نزلات البرد الفيروسية.",
+      [
+        "خرافة",
+        "حقيقة"
+      ],
+      "المضادات الحيوية تستهدف البكتيريا ولا تعالج الفيروسات.",
+      "resistance"
+    ],
+    [
+      "غسل اليدين بالماء والصابون يساعد على تقليل انتقال الجراثيم.",
+      [
+        "حقيقة",
+        "خرافة"
+      ],
+      "الغسل الجيد يساعد على إزالة الجراثيم من اليدين.",
+      "hands"
+    ],
+    [
+      "السكري من النوع الأول لا يمكن الوقاية منه حالياً بنمط الحياة.",
+      [
+        "حقيقة",
+        "خرافة"
+      ],
+      "هو مرض مناعي ذاتي.",
+      "diabetes"
+    ],
+    [
+      "يكفي شطف اليدين بالماء بسرعة بدلاً من غسلهما بالصابون.",
+      [
+        "خرافة",
+        "حقيقة"
+      ],
+      "الماء والصابون وفرك اليدين جيداً يساعد على إزالة الجراثيم.",
+      "hands"
+    ],
+    [
+      "قد ينقل المصاب بالتهاب الكبد C العدوى دون أعراض.",
+      [
+        "حقيقة",
+        "خرافة"
+      ],
+      "كثيرون لا يعرفون بإصابتهم، لذا الفحص مهم.",
+      "hepatitis"
+    ]
+  ]
+});
+
+</script>
+<script>
+'use strict';
+// The approved question bank and its scientific references remain in stages/ and sources.js.
+(() => {
+const app=document.getElementById('app'), sound=document.getElementById('sound');
+const KEY='healthquest.progress.v1';
+const PASTELS=['#ddf5db','#d1f1f8','#ffead0','#e8e0fb','#dceaff','#e0f2dc','#fce1ee'];
+const SKIES=['#a1deff','#a1e5ec','#f9c788','#545789','#a8ccff','#bcf0c4','#f9d4e2'];
+const ORDER=['nutrition','hydration','activity','sleep','screen','posture','facts'];
+const all=HQ.reduce((sum,s)=>sum+s.q.length,0);
+const has=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+const iconFor=s=>s.id==='nutrition'?'🥗':s.icon;
+let best={}, storageOK=true, active=null, view='home', scene=null, soundOn=false, ac=null;
+function load(){
+  try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');
+    best=Object.fromEntries(HQ.filter(s=>Number.isInteger(raw?.[s.id])&&raw[s.id]>=0&&raw[s.id]<=s.q.length).map(s=>[s.id,raw[s.id]]));
+  }catch{best={};storageOK=false;}
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(best));storageOK=true;}
+  catch{storageOK=false;}
+}
+function node(tag,txt='',cls='',parent=app){
+  const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;parent.append(n);return n;
+}
+function btn(txt,fn,cls='',parent=app){const b=node('button',txt,cls,parent);b.type='button';b.addEventListener('click',fn);return b;}
+function bar(parent,value,total,label){
+  const row=node('div','','label-row',parent);node('span',label,'',row);const count=node('strong',value+' / '+total,'',row);
+  const track=node('div','','bar',parent);track.setAttribute('role','progressbar');track.setAttribute('aria-label',label);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',total);track.setAttribute('aria-valuenow',value);
+  const fill=node('span','','',track);fill.style.width=(100*value/total)+'%';
+  return {update(n){count.textContent=n+' / '+total;track.setAttribute('aria-valuenow',n);fill.style.width=(100*n/total)+'%';}};
+}
+function focusHeading(e){e.tabIndex=-1;e.focus({preventScroll:true});}
+function clear(next,accent='#17694f'){
+  if(scene){scene.destroy();scene=null;}
+  view=next;app.replaceChildren();document.documentElement.style.setProperty('--accent',accent);window.scrollTo(0,0);
+}
+function canLeave(){return view!=='game'||window.confirm('العودة الآن لن تحفظ نتيجة المرحلة غير المكتملة. هل تريد المتابعة؟');}
+function totalBest(){return HQ.reduce((n,s)=>n+(best[s.id]||0),0);}
+function reference(id,parent){
+  const [title,url]=HQ_SOURCES[id];
+  const a=node('a','المصدر العلمي: '+title,'',parent);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function home(){
+  active=null;clear('home');
+  const hero=node('section','','hero');const intro=node('div','','',hero);
+  node('div','الصحة العامة والتغذية · PBL','eyebrow',intro);
+  const title=node('h1','مغامرة من أجل صحتك','',intro);
+  node('p','اختر عالماً، تقدّم نحو الأسئلة واختبر معلوماتك في سبع مراحل صحية تفاعلية.','',intro);
+  const art=node('div','','hero-art',hero);art.setAttribute('aria-hidden','true');node('div','','sun',art);node('div','🌳 ⭐ 🧭','adventure',art);
+  const stats=node('section','','stats');const completed=HQ.filter(s=>has(best,s.id)).length;
+  for(const [label,value] of [['المراحل المكتملة',completed+' / 7'],['أفضل النقاط',totalBest()+' / '+all]]){const m=node('div','','metric',stats);node('span',label,'',m);node('strong',value,'',m);}
+  const m=node('div','','metric',stats);bar(m,totalBest(),all,'التقدم الكلي');
+  const head=node('div','','section-head');node('h2','اختر مرحلتك','',head);
+  btn('مسح التقدم',()=>{if(window.confirm('هل تريد مسح جميع النتائج المحفوظة؟')){best={};save();home();}},'danger',head);
+  if(!storageOK)node('p','التخزين المحلي غير متاح؛ يمكن اللعب لكن قد لا تُحفظ النتائج بعد إغلاق الصفحة.','notice');
+  const grid=node('section','','grid');
+  HQ.forEach((s,i)=>{
+    const card=btn('',()=>start(s,i),'stage',grid);card.style.setProperty('--stage',s.color);card.style.setProperty('--tile',PASTELS[i]);card.setAttribute('aria-label',s.title+'، '+(has(best,s.id)?'أفضل نتيجة '+best[s.id]+' من 7':'ابدأ المرحلة'));
+    const top=node('div','','stage-top',card);node('span',iconFor(s),'emoji',top).setAttribute('aria-hidden','true');node('span',has(best,s.id)?(best[s.id]===7?'🏅 شارة الإتقان':'✓ مكتملة'):'7 أسئلة','tag',top);
+    node('h3',s.title,'',card);const foot=node('div','','stage-bottom',card);node('span',has(best,s.id)?'أفضل نتيجة: '+best[s.id]+'/7':'ابدأ المغامرة','',foot);node('span','←','',foot).setAttribute('aria-hidden','true');
+  });
+  focusHeading(title);
+}
+function sources(){
+  active=null;clear('sources');
+  const head=node('div','','sources-head');const title=node('h1','المراجع العلمية','',head);btn('العودة للمراحل',home,'secondary',head);
+  node('p','ترد إحالة المرجع المناسب بعد كل إجابة. تحتاج الروابط الخارجية إلى اتصال بالإنترنت.','notice');
+  const wrap=node('div','','sources');
+  Object.values(HQ_SOURCES).forEach(([title,url])=>{const a=node('a',title+' ↗','source-row',wrap);a.href=url;a.target='_blank';a.rel='noopener noreferrer';});
+  focusHeading(title);
+}
+function start(s,i){
+  clear('game',s.color);
+  active={stage:s,stageIndex:i,index:0,score:0,answers:[],phase:'walk'};
+  const shell=node('div','','game-shell'),head=node('div','','game-head',shell),left=node('div','','row-start',head);
+  const icon=node('div',iconFor(s),'emoji',left);icon.style.background=PASTELS[i];icon.setAttribute('aria-hidden','true');
+  const names=node('div','','',left);node('small','المرحلة '+(i+1)+' من 7','',names);const title=node('h1',s.title,'',names);
+  btn('العودة للمراحل',()=>{if(canLeave())home();},'secondary',head);
+  const area=node('section','','game-area',shell);const meter=node('div','','game-meter',area);
+  const marks=node('span','النقاط: 0 / 7','',meter);marks.id='points';
+  const p=bar(area,0,7,'الأسئلة المجاب عنها');
+  const wrap=node('div','','canvas-wrap',area),canvas=node('canvas','','',wrap);canvas.width=720;canvas.height=300;canvas.setAttribute('aria-label','مسار اللعبة؛ يمكنك الوصول إلى كل سؤال بالزر التالي دون استخدام الحركة.');
+  const stars=node('div','','stars',area);stars.setAttribute('aria-hidden','true');for(let n=0;n<7;n++)node('span','☆','',stars);
+  const controls=node('div','','control-row',area);
+  const walk=btn('تقدّم ▶',()=>scene?.toggle(),'primary',controls);walk.id='advance';
+  const step=btn('انتقل للسؤال ←',()=>scene?.skip(),'secondary step',controls);step.id='step';
+  const quiz=node('section','','quiz',shell);quiz.id='quiz';quiz.setAttribute('aria-live','polite');
+  function update(){
+    marks.textContent='النقاط: '+active.score+' / 7';p.update(active.answers.length);
+    Array.from(stars.children).forEach((el,n)=>{const ans=active.answers[n];el.textContent=ans===true?'★':ans===false?'✕':'☆';el.className=ans===true?'yes':ans===false?'no':'';});
+  }
+  function enabled(value){walk.disabled=step.disabled=!value;walk.textContent='تقدّم ▶';}
+  function walkPanel(){
+    quiz.replaceChildren();node('h2',active.index===7?'وصلنا إلى نهاية المسار!':'تحرّك نحو صندوق السؤال.','',quiz);
+    node('p','اضغط «تقدّم» للتحرك أو «توقف» للإيقاف. تقفز الشخصية عند الإجابة الصحيحة وتسقط عند الإجابة الخاطئة. يمكنك الانتقال مباشرةً إلى السؤال دون خسارة نقاط.','muted',quiz);
+    enabled(true);step.textContent=active.index===7?'اعرض النتيجة ←':'انتقل للسؤال ←';
+  }
+  function ask(){
+    if(view!=='game'||active.phase!=='walk'||active.index>=7)return;
+    active.phase='question';enabled(false);quiz.replaceChildren();
+    const [question,options,explanation,source]=s.q[active.index];
+    node('div','السؤال '+(active.index+1)+' / 7','tag',quiz);
+    const qtitle=node('h2',question,'question',quiz);
+    const answers=node('div','','answers',quiz);
+    const order=options.map((_,k)=>k);for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}
+    order.forEach((k,pos)=>{const b=btn('',()=>answer(k===0),'answer',answers);const letter=node('span',['أ','ب','ج'][pos],'letter',b);letter.setAttribute('aria-hidden','true');node('span',options[k],'',b);});
+    focusHeading(qtitle);
+    function answer(ok){
+      if(active.phase!=='question')return;
+      active.phase='feedback';active.answers.push(ok);if(ok)active.score++;
+      update();quiz.replaceChildren();
+      const fb=node('div','','feedback'+(ok?'':' bad'),quiz);
+      const feedbackTitle=node('h3',ok?'✓ إجابة صحيحة!':'✕ إجابة غير صحيحة — لنتعلم منها','',fb);
+      if(!ok)node('p','الإجابة الصحيحة: '+options[0],'',fb);
+      node('p',explanation,'',fb);
+      reference(source,fb);
+      const next=btn(active.index===6?'أكمل إلى النهاية ←':'أكمل الطريق ←',()=>{
+        if(active.phase!=='feedback')return;
+        active.index++;active.phase='walk';scene.recover();walkPanel();
+        walk.focus({preventScroll:true});
+      },'primary',node('div','','actions',quiz));next.id='next';
+      // Keep the animation visible before allowing the next question.
+      next.disabled=true;
+      if(ok)scene.reward(()=>{next.disabled=false;});else scene.fall(()=>{next.disabled=false;});
+      focusHeading(feedbackTitle);
+    }
+  }
+  function finish(){
+    if(view!=='game'||active.phase!=='walk'||active.index!==7||active.answers.length!==7)return;
+    const result={...active};best[s.id]=Math.max(best[s.id]||0,result.score);save();showResult(result);
+  }
+  scene=createScene(canvas, active, {
+    ask,finish,
+    moving:on=>{walk.textContent=on?'توقف ■':'تقدّم ▶';},
+  });
+  walkPanel();focusHeading(title);
+}
+function showResult(result){
+  clear('result',result.stage.color);active=null;
+  const card=node('section','','card result');
+  node('div',result.score===7?'🏅':'🌟','big',card).setAttribute('aria-hidden','true');
+  const h=node('h1',result.score===7?'أحسنت! شارة الإتقان':'أكملت المرحلة!','',card);
+  node('p',result.stage.title,'muted',card);
+  node('div',result.score+' / 7','score',card);
+  node('p',result.stage.tip,'',card);
+  const grid=node('div','','stats',card);
+  const m=node('div','','metric',grid);node('span','أفضل نتيجة','',m);node('strong',best[result.stage.id]+' / 7','',m);
+  bar(card,totalBest(),all,'التقدم الكلي');
+  const actions=node('div','','actions',card);
+  btn('العودة للمراحل',home,'secondary',actions);
+  btn('أعد المرحلة',()=>start(result.stage,result.stageIndex),'secondary',actions);
+  if(result.stageIndex<6)btn('المرحلة التالية ←',()=>start(HQ[result.stageIndex+1],result.stageIndex+1),'primary',actions);
+  if(!storageOK)node('p','تعذر الحفظ في المتصفح. تبقى النتيجة في الجلسة الحالية.','notice',card);
+  if(HQ.every(s=>has(best,s.id)))node('p','🏆 أكملت المراحل السبع. يمكنك إعادة أي مرحلة لتحسين نتيجتك.','notice',card);
+  focusHeading(h);
+}
+function playSound(...freqs){
+  if(!soundOn)return;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+    if(!ac)ac=new Audio();if(ac.state==='suspended')ac.resume().catch(()=>{});
+    freqs.forEach((f,i)=>{const o=ac.createOscillator(),k=ac.createGain(),w=ac.currentTime+i*.07;o.type='triangle';o.frequency.value=f;k.gain.setValueAtTime(.075,w);k.gain.exponentialRampToValueAtTime(.001,w+.13);o.connect(k);k.connect(ac.destination);o.start(w);o.stop(w+.14);});
+  }catch{/* Audio is optional and must never interrupt the game. */}
+}
+sound.addEventListener('click',()=>{
+  soundOn=!soundOn;sound.textContent=soundOn?'🔊 الصوت':'🔇 الصوت';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn)playSound(523);
+});
+document.getElementById('brand').addEventListener('click',()=>{if(canLeave())home();});
+document.getElementById('resources').addEventListener('click',()=>{if(canLeave())sources();});
+function createScene(canvas,a,events){
+  const g=canvas.getContext('2d'),W=720,H=300,ground=242,startX=70,spacing=250,first=260,finishX=first+6*spacing+220;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gate=i=>first+i*spacing;
+  let x=startX,y=ground,auto=false,held=false,frame=0,last=0,elapsed=0,fallen=false,parts=[],motion=null,disposed=false;
+  function move(on){auto=on;events.moving(auto||held);}
+  function stop(){auto=held=false;events.moving(false);}
+  function skip(){if(a.phase==='walk'){x=a.index<7?gate(a.index):finishX;stop();if(a.index<7)events.ask();else events.finish();}}
+  function keyDown(e){
+    if(e.altKey||e.ctrlKey||e.metaKey||a.phase!=='walk')return;
+    if(e.key==='ArrowRight'){e.preventDefault();held=true;events.moving(true);}
+  }
+  function keyUp(e){if(e.key==='ArrowRight'){held=false;events.moving(auto);}}
+  function blur(){stop();}
+  window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',blur);
+  function rect(c,x,y,w,h,r=0){g.fillStyle=c;g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill();}
+  function dot(c,x,y,r){g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(r,0),0,Math.PI*2);g.fill();}
+  function hills(cam,f,c,base,amp){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let i=0;i<=W;i+=12)g.lineTo(i,base+Math.sin((i+cam*f)/98)*amp);g.lineTo(W,H);g.fill();}
+  function burst(px,py){if(reduced)return;for(let i=0;i<20;i++)parts.push({x:px,y:py,vx:(Math.random()-.5)*180,vy:-60-Math.random()*190,life:.65,c:['#ffcf33','#ef476f','#06d6a0','#4cc9f0'][i%4]});}
+  function reward(done){stop();fallen=false;y=ground;motion={type:'jump',time:0,duration:reduced ? .28 : .72,done};burst(x,y-42);playSound(523,659,784);}
+  function fall(done){stop();fallen=true;y=ground;motion={type:'fall',time:0,duration:reduced ? .28 : .65,done};playSound(300,210);}
+  function recover(){stop();fallen=false;y=ground;motion=null;parts=[];x=Math.max(startX,gate(a.index-1)+55);if(a.index===7)x=gate(6)+55;}
+  function tick(now){
+    if(disposed)return;
+    const dt=last?Math.min(.05,(now-last)/1000):0;last=now;elapsed+=dt;
+    if(a.phase==='walk'){
+      if(auto||held){
+        x+=230*dt;
+        if(a.index<7&&x>=gate(a.index)){x=gate(a.index);stop();events.ask();}
+        else if(a.index===7&&x>=finishX){x=finishX;stop();events.finish();if(disposed)return;}
+      }
+    }else if(a.phase==='feedback'&&motion){
+      motion.time=Math.min(motion.duration,motion.time+dt);
+      const p=motion.time/motion.duration;
+      // Correct: a full celebratory arc; wrong: descend below the path.
+      y=motion.type==='jump'?ground-(reduced?28:88)*4*p*(1-p):ground+155*p*p;
+      if(p>=1){const done=motion.done;motion=null;done();}
+    }
+    if(!disposed){draw(dt);frame=requestAnimationFrame(tick);}
+  }
+  function draw(dt){
+    const cam=Math.max(0,x-205),night=a.stageIndex===3;
+    const sky=g.createLinearGradient(0,0,0,242);sky.addColorStop(0,SKIES[a.stageIndex]);sky.addColorStop(1,PASTELS[a.stageIndex]);rect(sky,0,0,W,H);
+    dot(night?'#f7efca':'#ffe187',88,64,26);
+    for(let i=0;i<6;i++){const ox=((i*173-cam*.18-(reduced?0:elapsed*4))%1040+1040)%1040-120,oy=50+i%3*25;dot('#ffffffaa',ox,oy,17);dot('#ffffffbb',ox+22,oy-8,23);dot('#ffffffaa',ox+45,oy,16);}
+    hills(cam,.30,night?'#779489':'#a3cf9d',172,23);hills(cam,.62,night?'#537f70':'#66b98b',213,17);
+    g.save();g.translate(-cam,0);
+    rect('#96734b',-80,ground,finishX+W,60);rect('#45a56e',-80,ground-3,finishX+W,15,6);
+    for(let n=0;n<finishX+W;n+=55){dot('#795c3d',n+18,273+n%3*4,4);dot(n%2?'#fff3b0':'#e9f5d6',n,ground-2,3);}
+    for(let i=0;i<7;i++){
+      const gx=gate(i)+27,gy=153;
+      if(i>=a.index||a.phase==='feedback'&&i===a.index){rect('#7f6546',gx-3,185,7,55);rect('#9e680d',gx-25,gy-5,50,46,11);rect('#ffd76b',gx-22,gy-2,44,40,8);g.font='bold 25px system-ui';g.textAlign='center';g.fillStyle='#5e4217';g.fillText('?',gx,gy+26);}
+    }
+    rect('#ebf4e9',finishX+25,110,6,132,3);rect('#e8922e',finishX+31,112,45,31,3);g.font='bold 20px system-ui';g.fillStyle='#fff';g.textAlign='center';g.fillText('✓',finishX+54,135);
+    if(fallen){rect('#3d3026',x-36,ground-1,72,60,7);}
+    const run=(auto||held)&&a.phase==='walk',swing=run&&!reduced?Math.sin(elapsed*19)*8:0,by=y;
+    if(!fallen)dot('#0003',x,ground-1,16);
+    rect('#254f57',x-10+swing,by-17,9,17,4);rect('#254f57',x+1-swing,by-17,9,17,4);
+    rect('#e49b54',x-21,by-44,12,24,5);rect('#dd6662',x-13,by-46,27,32,10);rect('#ffd0a6',x+2-swing/2,by-37,8,19,4);
+    dot('#ffd0a6',x+1,by-58,17);rect('#147568',x-17,by-77,35,14,8);rect('#147568',x+8,by-68,19,5,2);
+    dot('#fff',x+8,by-58,5);dot('#14343b',x+10,by-58,2.5);dot('#e98f9b',x+9,by-50,3);
+    g.strokeStyle='#14343b';g.lineWidth=1.7;g.beginPath();g.arc(x+5,by-52,6,.3,1.9);g.stroke();
+    parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=480*dt;rect(p.c,p.x,p.y,6,6,2);});
+    g.restore();
+    rect('#16382ecc',10,10,150,30,15);g.font='bold 14px system-ui';g.textAlign='center';g.fillStyle='#fff';g.fillText('★ '+a.score+' / 7',85,30);
+  }
+  frame=requestAnimationFrame(tick);
+  return {toggle(){if(a.phase==='walk')move(!auto);},skip,reward,fall,recover,destroy(){disposed=true;motion=null;cancelAnimationFrame(frame);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',blur);}};
+}
+// Fail visibly rather than showing a broken game if a required content file is missing.
+if(HQ.length!==7||HQ.some((s,i)=>s.id!==ORDER[i]||s.q.length!==7||s.q.some(q=>!HQ_SOURCES[q[3]]||q[1].length<2))||Object.keys(HQ_SOURCES).length!==20){
+  node('h1','تعذر تحميل ملفات اللعبة');node('p','يرجى فك ضغط جميع ملفات المشروع مع الحفاظ على ترتيب المجلدات، ثم إعادة فتح index.html.');return;
+}
+load();home();
+})();
+
+</script>
+</body></html>
